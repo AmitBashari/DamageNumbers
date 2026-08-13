@@ -8,8 +8,8 @@
 :root{
   --bg:#101219; --panel:#171A24; --panel-2:#1E222F; --line:#2A2F40; --line-soft:#212534;
   --ink:#C3CADC; --ink-dim:#6E778F; --ink-faint:#4A5268;
-  --ctrl:#7C8AF0; --ctrl-dim:#3B4288; --hero:#45C97D; --hero-pend:#7FE3AC; --foe:#E04B4B; --foe-chip:#7A2A2A;
-  --warn:#E8A33D; --bad:#E05B5B;
+  --ctrl:#7C8AF0; --ctrl-dim:#3B4288;
+  --hero:#45C97D; --foe:#E04B4B; --warn:#E8A33D; --bad:#E05B5B;
   --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -20,63 +20,57 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13p
 #stageWrap{flex:1;position:relative;min-width:0;display:flex;flex-direction:column}
 #stage{flex:1;position:relative;overflow:hidden;
   background:radial-gradient(120% 90% at 50% 15%,#1C2233 0%,#0D0F16 70%),var(--bg)}
-#stage::after{content:"";position:absolute;left:0;right:0;bottom:24%;height:1px;
+#stage::after{content:"";position:absolute;left:0;right:0;bottom:22%;height:1px;
   background:linear-gradient(90deg,transparent,#2C3348 20%,#2C3348 80%,transparent)}
 
-.unit{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.unit{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:1}
 .body{width:88px;height:88px;border-radius:18px;
   background:linear-gradient(160deg,#39415C,#232939);border:1px solid #454F70;
   box-shadow:0 10px 30px -12px #000,inset 0 1px 0 #5A648C}
 .unit.hero .body{width:100px;height:100px;border-radius:22px;
   background:linear-gradient(160deg,#4A5480,#2A3048);border-color:#6672A8}
-.unit.hit .body{background:linear-gradient(160deg,#6E7699,#3A4056)}
-.hpbar{width:88px;height:9px;background:#22262f;margin:9px auto 0;border-radius:3px;overflow:hidden;display:flex}
+.unit .body{transition:filter .04s linear}
+.hpbar{width:88px;height:9px;background:#22262f;margin:0 auto 10px;border-radius:3px;overflow:hidden}
 .unit.hero .hpbar{width:100px}
-.hpbar>div{transition:width .18s linear}
-.hpfill{background:var(--foe)}
-.hpchip{background:var(--foe-chip)}
+.hpfill{height:100%;background:var(--foe);transition:width .18s linear}
 .unit.hero .hpfill{background:var(--hero)}
-.unit.hero .hpchip{background:var(--hero-pend)}
-.uname{font:600 9px/1 var(--mono);letter-spacing:.14em;color:var(--ink-faint);margin-top:6px;text-transform:uppercase}
-.lane{position:absolute;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
-.lane.slot{width:7px;height:7px;border:1px dashed #5C6788}
-.lane.dotlane{width:12px;height:12px;border:1px dashed #7E62B8}
-.lane.hotlane{width:12px;height:12px;border:1px dashed #3E8C6B}
+.uname{font:600 9px/1 var(--mono);letter-spacing:.14em;color:var(--ink-faint);margin-top:7px;text-transform:uppercase}
 
-.f{position:absolute;left:0;top:0;font-family:var(--sans);font-weight:800;line-height:1;
+.lane{position:absolute;pointer-events:none;transform:translate(-50%,-50%);z-index:2}
+.lane.slot{width:7px;height:7px;border:1px dashed #5C6788;border-radius:50%}
+.lane.dotlane{width:2px;height:56px;background:repeating-linear-gradient(180deg,#8E4A4A 0 4px,transparent 4px 8px)}
+.lane.hotlane{width:2px;height:56px;background:repeating-linear-gradient(180deg,#3E8C6B 0 4px,transparent 4px 8px)}
+
+.f{position:absolute;left:0;top:0;z-index:3;font-family:var(--sans);font-weight:800;line-height:1;
   letter-spacing:-.01em;white-space:nowrap;pointer-events:none;transform-origin:50% 50%;
   will-change:transform,opacity;text-shadow:0 2px 4px rgba(0,0,0,.85)}
 .tab{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.f.stroke{-webkit-text-stroke:1.5px rgba(24,12,4,.9);paint-order:stroke fill}
-.f.crit::after{content:"!";font-size:.72em;margin-left:.06em;opacity:.85}
+.f.stroke{-webkit-text-stroke:1.5px rgba(20,10,2,.9);paint-order:stroke fill}
 
-#hud{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);
+#hud{position:absolute;left:16px;top:14px;z-index:10;font-family:var(--mono);font-size:11px;color:var(--ink-dim);
   background:rgba(13,15,22,.72);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;
   backdrop-filter:blur(6px);min-width:150px}
 #hud .big{font-size:20px;color:#EFF2F8;font-weight:700;letter-spacing:-.02em;display:block;margin-top:2px}
 #hud .lbl{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
-#hud .sub{margin-top:9px;padding-top:8px;border-top:1px solid var(--line-soft);font-size:11px}
-#hud .sub b{color:#C7B4EC;font-weight:700}
 
 #budget{border-top:1px solid var(--line);background:var(--panel);padding:12px 16px 14px;
-  display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
-.metric{min-width:76px}
+  display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.metric{min-width:74px}
 .metric .v{font:700 19px/1 var(--mono);letter-spacing:-.02em;color:#EFF2F8}
 .metric .l{font:500 9px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-top:5px}
-.metric.warn .v{color:var(--warn)} .metric.bad .v{color:var(--bad)} .metric.ok .v{color:#45C97D}
-#bar{flex:1;min-width:190px}
+.metric.ok .v{color:var(--hero)} .metric.warn .v{color:var(--warn)} .metric.bad .v{color:var(--bad)}
+#bar{flex:1;min-width:180px}
 #barTrack{height:22px;border:1px solid var(--line);border-radius:5px;overflow:hidden;display:flex;background:#0C0E14}
 #barShown{background:var(--ctrl)} #barMerged{background:var(--ctrl-dim)} #barDropped{background:#5A2E2E}
 #barTrack>div{transition:width .2s ease}
-#barKey{display:flex;gap:14px;margin-top:7px;font:500 9px/1 var(--mono);letter-spacing:.12em;
+#barKey{display:flex;gap:13px;margin-top:7px;font:500 9px/1 var(--mono);letter-spacing:.12em;
   text-transform:uppercase;color:var(--ink-faint)}
 #barKey i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px;font-style:normal}
 
-#panel{width:352px;flex:none;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}
-#panelHead{padding:16px 18px 14px;border-bottom:1px solid var(--line)}
+#panel{width:378px;flex:none;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}
+#panelHead{padding:15px 18px 13px;border-bottom:1px solid var(--line)}
 #panelHead h1{margin:0;font:700 14px/1.2 var(--sans);letter-spacing:-.01em;color:#E7EBF4}
 #panelHead p{margin:5px 0 0;font:400 11px/1.5 var(--sans);color:var(--ink-dim)}
-.row input:focus-visible,.row select:focus-visible{outline:2px solid var(--ctrl);outline-offset:2px}
 
 #controls{overflow-y:auto;flex:1;padding:0 0 40px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 details{border-bottom:1px solid var(--line-soft)}
@@ -92,37 +86,95 @@ details[open]>summary{color:var(--ctrl)}
 .row{display:flex;align-items:center;gap:10px;margin:9px 0}
 .row label{flex:1;font:400 11.5px/1.35 var(--sans);color:var(--ink)}
 .row .val{font:600 11px/1 var(--mono);color:var(--ctrl);min-width:50px;text-align:right}
-.row input[type=range]{width:112px;accent-color:var(--ctrl);background:transparent}
+.row input[type=range]{width:110px;accent-color:var(--ctrl);background:transparent}
 .row select{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:5px;
-  padding:5px 7px;font:500 11px var(--mono);max-width:152px}
-.row input[type=checkbox]{accent-color:var(--ctrl);width:15px;height:15px}
+  padding:5px 7px;font:500 11px var(--mono);max-width:158px}
+input[type=checkbox]{accent-color:var(--ctrl);width:15px;height:15px;margin:0}
 .note{font:400 10.5px/1.5 var(--sans);color:var(--ink-faint);margin:2px 0 10px}
 .note b{color:var(--ink-dim);font-weight:600}
 hr{border:0;border-top:1px solid var(--line-soft);margin:13px 0}
-#swatches{padding:2px 18px 16px}
-.sw{display:flex;align-items:center;gap:9px;margin:7px 0;font:500 11px var(--mono);color:var(--ink-dim)}
-.sw i{width:13px;height:13px;border-radius:3px;flex:none;font-style:normal}
-.sw em{font-style:normal;color:var(--ink-faint);margin-left:auto;font-size:10px}
+input:focus-visible,select:focus-visible{outline:2px solid var(--ctrl);outline-offset:2px}
 
-@media (max-width:900px){
+#stageBar{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;
+  background:var(--panel);border-bottom:1px solid var(--line)}
+#vizOpen{font:600 10px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ctrl);background:var(--panel-2);cursor:pointer;padding:9px 13px;
+  border:1px solid var(--ctrl-dim);border-radius:6px}
+#vizOpen:hover{background:var(--ctrl);border-color:var(--ctrl);color:#0F1119}
+#vizOpen:focus-visible{outline:2px solid var(--ctrl);outline-offset:2px}
+#viz{position:fixed;inset:0;z-index:100;background:#0F1119;overflow-y:auto;padding:0 0 70px}
+#viz[hidden]{display:none}
+#vizBar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:15px 28px;background:#0F1119;border-bottom:1px solid var(--line)}
+#vizBar h2{margin:0;font:700 15px/1.2 var(--sans);letter-spacing:-.01em;color:#EDF0F7;flex:1}
+.vzctl{display:flex;align-items:center;gap:9px}
+.vzctl label{font:600 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.vzctl input[type=range]{width:120px;accent-color:var(--ctrl);background:transparent}
+#vizClose{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-dim);
+  border-radius:6px;padding:8px 14px;cursor:pointer;font:600 10px/1 var(--mono);
+  letter-spacing:.11em;text-transform:uppercase}
+#vizClose:hover{border-color:var(--ctrl-dim);color:var(--ink)}
+#vizBody{max-width:900px;margin:0 auto;padding:14px 28px 0}
+#vizBody h3{margin:30px 0 3px;font:600 10px/1 var(--mono);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:9px}
+#vizBody h3 i{width:11px;height:11px;border-radius:3px;font-style:normal}
+#vizBody h3 em{font-style:normal;font-size:9.5px;color:var(--ink-faint);letter-spacing:.06em;margin-left:auto}
+table.vz{width:100%;border-collapse:collapse;margin:12px 0 0}
+table.vz th{font:600 9px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-faint);padding:0 0 11px;font-weight:600;text-align:center}
+table.vz td{padding:20px 8px;text-align:center;vertical-align:middle;border-top:1px solid var(--line-soft)}
+table.vz td.vl{width:64px;text-align:left;font:600 9px/1 var(--mono);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-faint)}
+table.vz td.na{color:#333A4B;font-size:15px}
+.vzfoot{max-width:900px;margin:38px auto 0;padding:18px 28px 0;border-top:1px solid var(--line);
+  font:400 11.5px/1.7 var(--sans);color:var(--ink-faint)}
+.vzfoot code{font:500 11px var(--mono);color:var(--ink-dim)}
+.vzfoot b{color:var(--ink-dim);font-weight:600}
+
+/* channel table */
+table.ch{width:100%;border-collapse:collapse;margin:4px 0 10px}
+table.ch th{font:600 9px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-faint);padding:0 0 8px;text-align:center;font-weight:600}
+table.ch th.l{text-align:left}
+table.ch td{padding:5px 0;text-align:center;border-top:1px solid var(--line-soft)}
+table.ch td.l{text-align:left;font:500 11.5px/1.3 var(--sans);color:var(--ink);white-space:nowrap}
+table.ch td.l i{width:11px;height:11px;border-radius:3px;display:inline-block;
+  margin-right:7px;vertical-align:-1px;font-style:normal}
+.px{font:500 9.5px/1 var(--mono);color:var(--ink-faint);display:block;margin-top:3px}
+.refblk{margin-bottom:14px}
+.refhead{font:600 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-dim);margin:0 0 6px;display:flex;align-items:center;gap:7px}
+.refhead i{width:10px;height:10px;border-radius:3px;font-style:normal}
+table.ref{width:100%;border-collapse:collapse;background:#0F1119;border-radius:6px;overflow:hidden}
+table.ref th{font:500 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-faint);padding:7px 2px 5px;font-weight:500}
+table.ref td{padding:9px 2px;text-align:center;vertical-align:middle;border-top:1px solid #191C26}
+table.ref td.rl{font:500 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-faint);width:34px;text-align:left;padding-left:8px}
+.smp{font-family:var(--sans);font-weight:800;line-height:1;letter-spacing:-.01em;
+  display:block;text-shadow:0 2px 3px rgba(0,0,0,.8)}
+.smp.st{-webkit-text-stroke:1.2px rgba(20,10,2,.9);paint-order:stroke fill}
+
+@media (max-width:920px){
   body{flex-direction:column;overflow:auto}
   #panel{width:100%;border-left:0;border-top:1px solid var(--line)}
   #stageWrap{min-height:56vh}
 }
-@media (prefers-reduced-motion:reduce){ #barTrack>div,.hpbar>div{transition:none} }
+@media (prefers-reduced-motion:reduce){ #barTrack>div,.hpfill{transition:none} }
 </style>
 </head>
 <body>
 
 <div id="stageWrap">
+  <div id="stageBar">
+    <button type="button" id="vizOpen">Damage visualization table</button>
+  </div>
   <div id="stage">
     <div id="hud">
       <span class="lbl">DPS</span>
       <span class="big" id="dpsVal">-</span>
-      <div class="sub">DoT share <b id="dotShare">0%</b></div>
     </div>
   </div>
-
   <div id="budget">
     <div id="bar">
       <div id="barTrack">
@@ -132,13 +184,13 @@ hr{border:0;border-top:1px solid var(--line-soft);margin:13px 0}
       </div>
       <div id="barKey">
         <span><i style="background:var(--ctrl)"></i>Shown</span>
-        <span><i style="background:var(--ctrl-dim)"></i>Merged away</span>
+        <span><i style="background:var(--ctrl-dim)"></i>Merged</span>
         <span><i style="background:#5A2E2E"></i>Dropped</span>
       </div>
     </div>
     <div class="metric"><div class="v" id="mGen">0</div><div class="l">Events / s</div></div>
     <div class="metric"><div class="v" id="mShown">0</div><div class="l">Numbers / s</div></div>
-    <div class="metric"><div class="v" id="mPeak">0</div><div class="l">Peak on screen</div></div>
+    <div class="metric"><div class="v" id="mPeak">0</div><div class="l">Peak</div></div>
     <div class="metric" id="mLoadBox"><div class="v" id="mLoad">-</div><div class="l">Readability</div></div>
   </div>
 </div>
@@ -146,207 +198,234 @@ hr{border:0;border-top:1px solid var(--line-soft);margin:13px 0}
 <aside id="panel">
   <div id="panelHead">
     <h1>Damage feedback harness</h1>
-    <p>Two loud channels: critical and damage taken. Everything else is quiet by construction.</p>
+    <p>Hue carries source. Size carries affinity and crit. Over-time effects are a stream, never a pop.</p>
   </div>
 
   <div id="controls">
 
     <details open>
-      <summary>Damage over time</summary>
+      <summary>Attacks</summary>
       <div class="sec">
-        <p class="note">DoT is a <b>state</b>, not an event. The chip zone on the health bar says it is working; the aggregated number says how much.</p>
-        <div class="row"><label for="c_dotmode">Number treatment</label>
-          <select id="c_dotmode">
-            <option value="tick">One number per tick</option>
-            <option value="agg">Aggregated on cadence</option>
-            <option value="bar">Bar only, no numbers</option>
-            <option value="off">Nothing</option>
-          </select></div>
-        <div class="row"><label for="c_dot">DoT ticks / sec / target</label><input type="range" id="c_dot" min="0" max="10" step="0.5"><span class="val" id="v_dot"></span></div>
-        <div class="row"><label for="c_dotflush">Flush cadence</label><input type="range" id="c_dotflush" min="200" max="4000" step="100"><span class="val" id="v_dotflush"></span></div>
-        <div class="row"><label for="c_dotmin">Suppress below (% max HP)</label><input type="range" id="c_dotmin" min="0" max="10" step="0.5"><span class="val" id="v_dotmin"></span></div>
-        <hr>
-        <div class="row"><label for="c_chip">Chip zone on health bar</label><input type="checkbox" id="c_chip"></div>
-        <div class="row"><label for="c_hot">Heal over time on hero</label><input type="checkbox" id="c_hot"></div>
-        <div class="row"><label for="c_dotpop">Pop on DoT numbers</label><input type="checkbox" id="c_dotpop"></div>
-        <p class="note">Turn the pop on and DoT starts reading as impact. That single property is the difference between ambient and "something just hit me."</p>
+        <table class="ch" id="tblAtk"></table>
+        <p class="note">Size = 54 &times; affinity &times; crit. Affinity 0.78 / 1.00 / 1.28, crit 1.40. Weak carries <b>&#9660;</b>, strong <b>&#9650;</b>, crit <b>!</b>.</p>
       </div>
     </details>
 
     <details open>
-      <summary>Combat load</summary>
+      <summary>Conditions</summary>
       <div class="sec">
-        <div class="row"><label for="c_hits">Basic hits / sec / target</label><input type="range" id="c_hits" min="0.5" max="20" step="0.5"><span class="val" id="v_hits"></span></div>
-        <div class="row"><label for="c_targets">Targets</label><input type="range" id="c_targets" min="1" max="5" step="1"><span class="val" id="v_targets"></span></div>
-        <div class="row"><label for="c_crit">Crit chance</label><input type="range" id="c_crit" min="0" max="100" step="1"><span class="val" id="v_crit"></span></div>
-        <div class="row"><label for="c_resist">Resist chance (weak)</label><input type="range" id="c_resist" min="0" max="60" step="1"><span class="val" id="v_resist"></span></div>
-        <div class="row"><label for="c_pet">Pet hits / sec</label><input type="range" id="c_pet" min="0" max="6" step="0.25"><span class="val" id="v_pet"></span></div>
+        <table class="ch" id="tblCond"></table>
+        <p class="note">DoT and HoT stream in opposite directions with no pop. Damage taken and heal are discrete events and do pop.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Rates</summary>
+      <div class="sec">
+        <div class="row"><label for="c_hits">Hero hits / sec / target</label><input type="range" id="c_hits" min="0.5" max="20" step="0.5"><span class="val" id="v_hits"></span></div>
+        <div class="row"><label for="c_pet">Pet hits / sec</label><input type="range" id="c_pet" min="0" max="8" step="0.25"><span class="val" id="v_pet"></span></div>
         <div class="row"><label for="c_skill">Skill volley every</label><input type="range" id="c_skill" min="1" max="10" step="0.5"><span class="val" id="v_skill"></span></div>
+        <div class="row"><label for="c_crit">Crit chance</label><input type="range" id="c_crit" min="0" max="100" step="1"><span class="val" id="v_crit"></span></div>
+        <div class="row"><label for="c_targets">Targets</label><input type="range" id="c_targets" min="1" max="5" step="1"><span class="val" id="v_targets"></span></div>
+        <div class="row"><label for="c_dot">DoT ticks / sec / target</label><input type="range" id="c_dot" min="0" max="12" step="0.5"><span class="val" id="v_dot"></span></div>
+        <div class="row"><label for="c_hotrate">HoT ticks / sec</label><input type="range" id="c_hotrate" min="0" max="12" step="0.5"><span class="val" id="v_hotrate"></span></div>
         <div class="row"><label for="c_inc">Incoming hits / sec</label><input type="range" id="c_inc" min="0" max="4" step="0.25"><span class="val" id="v_inc"></span></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Over-time stream</summary>
+      <div class="sec">
+        <div class="row"><label for="c_dotmode">Treatment</label>
+          <select id="c_dotmode">
+            <option value="agg">Aggregated on cadence</option>
+            <option value="tick">One number per tick</option>
+          </select></div>
+        <div class="row"><label for="c_dotflush">Flush cadence</label><input type="range" id="c_dotflush" min="150" max="2500" step="50"><span class="val" id="v_dotflush"></span></div>
+        <div class="row"><label for="c_dotlife">Stream lifetime</label><input type="range" id="c_dotlife" min="400" max="3000" step="50"><span class="val" id="v_dotlife"></span></div>
+        <div class="row"><label for="c_dotdrift">Stream travel</label><input type="range" id="c_dotdrift" min="10" max="140" step="2"><span class="val" id="v_dotdrift"></span></div>
+        <div class="row"><label for="c_dotop">Stream opacity</label><input type="range" id="c_dotop" min="0.2" max="1" step="0.05"><span class="val" id="v_dotop"></span></div>
+        <div class="row"><label for="c_dotgap">Lane separation</label><input type="range" id="c_dotgap" min="0" max="90" step="2"><span class="val" id="v_dotgap"></span></div>
+        <div class="row"><label for="c_dotpop">Pop on stream numbers</label><input type="checkbox" id="c_dotpop"></div>
+        <p class="note">Cadence shorter than lifetime is what makes it read as a column rather than single numbers. At 600ms / 1600ms roughly three are in flight at once.</p>
       </div>
     </details>
 
     <details>
       <summary>Volume control</summary>
       <div class="sec">
-        <div class="row"><label for="c_coal">Coalesce basic hits</label><input type="checkbox" id="c_coal"></div>
+        <div class="row"><label for="c_coal">Coalesce hits</label><input type="checkbox" id="c_coal"></div>
         <div class="row"><label for="c_window">Throttle window</label><input type="range" id="c_window" min="0" max="600" step="10"><span class="val" id="v_window"></span></div>
-        <div class="row"><label for="c_coalcrit">Coalesce crits too</label><input type="checkbox" id="c_coalcrit"></div>
-        <hr>
         <div class="row"><label for="c_cap">Concurrent cap</label><input type="range" id="c_cap" min="3" max="60" step="1"><span class="val" id="v_cap"></span></div>
         <div class="row"><label for="c_evict">Evict low priority at cap</label><input type="checkbox" id="c_evict"></div>
-        <p class="note">Priority: kill &gt; crit &gt; taken &gt; skill &gt; basic &gt; pet &gt; weak &gt; DoT. A DoT number never costs you a crit.</p>
+        <div class="row"><label for="c_affvary">Affinity varies per hit</label><input type="checkbox" id="c_affvary"></div>
+        <p class="note">Buffers key on target + source + affinity, so a hero strong hit and a pet weak hit on the same enemy never merge into one number. Affinity is normally fixed per matchup &mdash; turn on <b>varies per hit</b> to see what mixed-affinity sources do to density.</p>
       </div>
     </details>
 
     <details>
-      <summary>Placement</summary>
+      <summary>Placement &amp; motion</summary>
       <div class="sec">
         <div class="row"><label for="c_place">Hit placement</label>
           <select id="c_place">
-            <option value="jitter">Random jitter</option>
             <option value="slots">Slot rotation</option>
+            <option value="jitter">Random jitter</option>
             <option value="stack">Stacked column</option>
           </select></div>
         <div class="row"><label for="c_slots">Slots in arc</label><input type="range" id="c_slots" min="3" max="9" step="1"><span class="val" id="v_slots"></span></div>
         <div class="row"><label for="c_spread">Arc radius</label><input type="range" id="c_spread" min="0" max="150" step="2"><span class="val" id="v_spread"></span></div>
         <div class="row"><label for="c_lanes">Show lanes</label><input type="checkbox" id="c_lanes"></div>
-        <p class="note">DoT and HoT sit in their own lane below-left, outside the hit arc. Spatial separation, so they never fight for hue.</p>
-      </div>
-    </details>
-
-    <details>
-      <summary>Motion</summary>
-      <div class="sec">
-        <div class="row"><label for="c_life">Basic lifetime</label><input type="range" id="c_life" min="200" max="2000" step="20"><span class="val" id="v_life"></span></div>
+        <hr>
+        <div class="row"><label for="c_life">Hit lifetime</label><input type="range" id="c_life" min="200" max="2000" step="20"><span class="val" id="v_life"></span></div>
         <div class="row"><label for="c_critlife">Crit lifetime x</label><input type="range" id="c_critlife" min="1" max="3" step="0.1"><span class="val" id="v_critlife"></span></div>
-        <div class="row"><label for="c_dotlife">DoT / HoT lifetime</label><input type="range" id="c_dotlife" min="300" max="2500" step="50"><span class="val" id="v_dotlife"></span></div>
         <div class="row"><label for="c_pop">Pop scale</label><input type="range" id="c_pop" min="1" max="1.8" step="0.05"><span class="val" id="v_pop"></span></div>
+        <div class="row"><label for="c_critpop">Crit pop scale</label><input type="range" id="c_critpop" min="1" max="2" step="0.05"><span class="val" id="v_critpop"></span></div>
         <div class="row"><label for="c_popms">Pop duration</label><input type="range" id="c_popms" min="20" max="300" step="10"><span class="val" id="v_popms"></span></div>
         <div class="row"><label for="c_hold">Opacity hold</label><input type="range" id="c_hold" min="0" max="0.95" step="0.05"><span class="val" id="v_hold"></span></div>
         <div class="row"><label for="c_drift">Hit drift</label><input type="range" id="c_drift" min="0" max="200" step="5"><span class="val" id="v_drift"></span></div>
-        <div class="row"><label for="c_dotdrift">DoT / HoT drift</label><input type="range" id="c_dotdrift" min="0" max="120" step="5"><span class="val" id="v_dotdrift"></span></div>
+        <hr>
+        <div class="row"><label for="c_flashms">Unit hit flash</label><input type="range" id="c_flashms" min="0" max="400" step="10"><span class="val" id="v_flashms"></span></div>
+        <div class="row"><label for="c_flashamt">Flash intensity</label><input type="range" id="c_flashamt" min="0" max="1.2" step="0.05"><span class="val" id="v_flashamt"></span></div>
+        <p class="note">Set duration to 0 to remove it entirely. This is time-based, not frame-based &mdash; the earlier version ran for 6 frames, so it was twice as long on a 30fps device as on 60fps.</p>
       </div>
     </details>
 
     <details>
-      <summary>Formatting</summary>
+      <summary>Formatting &amp; scale</summary>
       <div class="sec">
         <div class="row"><label for="c_mag">Damage magnitude</label><input type="range" id="c_mag" min="1" max="15" step="1"><span class="val" id="v_mag"></span></div>
         <div class="row"><label for="c_sig">Significant digits</label><input type="range" id="c_sig" min="2" max="6" step="1"><span class="val" id="v_sig"></span></div>
+        <div class="row"><label for="c_scale">Size scale</label><input type="range" id="c_scale" min="0.12" max="0.60" step="0.01"><span class="val" id="v_scale"></span></div>
+        <hr>
+        <div class="row"><label for="c_affweak">Weak multiplier</label><input type="range" id="c_affweak" min="0.55" max="1" step="0.01"><span class="val" id="v_affweak"></span></div>
+        <div class="row"><label for="c_affstrong">Strong multiplier</label><input type="range" id="c_affstrong" min="1" max="1.6" step="0.01"><span class="val" id="v_affstrong"></span></div>
+        <div class="row"><label for="c_critmult">Crit multiplier</label><input type="range" id="c_critmult" min="1" max="1.8" step="0.01"><span class="val" id="v_critmult"></span></div>
+        <p class="note">Crit has hue, the <b>!</b>, the outline, a bigger pop and 1.8&times; lifetime carrying it. Affinity has only size and the glyph &mdash; so cut crit before you cut the affinity spread.</p>
         <div class="row"><label for="c_tab">Tabular digits</label><input type="checkbox" id="c_tab"></div>
         <div class="row"><label for="c_suffix">Suffix ladder</label><input type="checkbox" id="c_suffix"></div>
-      </div>
-    </details>
-
-    <details>
-      <summary>Palette</summary>
-      <div class="sec">
-        <div class="row"><label for="c_palette">Palette</label>
-          <select id="c_palette">
-            <option value="spec">Agreed spec</option>
-            <option value="current">Current build</option>
-            <option value="flat">Flat white</option>
+        <div class="row"><label for="c_glyphmode">Affinity marker</label>
+          <select id="c_glyphmode">
+            <option value="raised">Raised mark &#9652;</option>
+            <option value="inline">Inline triangle &#9650;</option>
+            <option value="rule">Rule underneath</option>
+            <option value="none">None</option>
           </select></div>
-        <div class="row"><label for="c_scale">Size scale</label><input type="range" id="c_scale" min="0.12" max="0.60" step="0.01"><span class="val" id="v_scale"></span></div>
+        <div class="row"><label for="c_glyphsize">Marker size</label><input type="range" id="c_glyphsize" min="0.4" max="1.1" step="0.02"><span class="val" id="v_glyphsize"></span></div>
+        <div class="row"><label for="c_glyphraise">Marker raise</label><input type="range" id="c_glyphraise" min="0" max="0.7" step="0.02"><span class="val" id="v_glyphraise"></span></div>
+        <div class="row"><label for="c_dotmarker">DoT marker</label>
+          <select id="c_dotmarker">
+            <option value="raised">Raised mark &#9652;</option>
+            <option value="rule">Rule underneath</option>
+            <option value="inline">Inline triangle &#9650;</option>
+            <option value="none">None</option>
+          </select></div>
+        <p class="note">DoT is the smallest channel, so the mark lands around 7px on device. If it collapses at that size, the rule scales with the font instead of having to stay legible as a shape.</p>
+        <div class="row"><label for="c_bang">Crit exclamation</label><input type="checkbox" id="c_bang"></div>
         <div class="row"><label for="c_stroke">Crit outline</label><input type="checkbox" id="c_stroke"></div>
-        <div class="row"><label for="c_rot">Crit tilt</label><input type="checkbox" id="c_rot"></div>
-        <p class="note">Sizes authored at 1080x1920. Size scale maps them onto this stage.</p>
+        <p class="note">Sizes authored at 1080x1920; size scale maps them onto this stage.</p>
       </div>
-      <div id="swatches"></div>
     </details>
 
   </div>
 </aside>
+
+<div id="viz" hidden>
+  <div id="vizBar">
+    <h2>Damage visualization table</h2>
+    <div class="vzctl"><label for="c_vizscale">Scale</label><input type="range" id="c_vizscale" min="0.15" max="1" step="0.01"><span class="val" id="v_vizscale"></span></div>
+    <button id="vizClose" aria-label="Close">Close</button>
+  </div>
+  <div id="vizBody"></div>
+</div>
 
 <script>
 (function(){
 "use strict";
 const stage=document.getElementById('stage');
 
-const PALETTES={
-  spec:{
-    weak :{c:'#8E9BB0',s:42},
-    basic:{c:'#FFFFFF',s:54},
-    pet  :{c:'#FFFFFF',s:44,o:0.70},
-    skill:{c:'#FFE47A',s:62},
-    crit :{c:'#FF961F',s:76},
-    taken:{c:'#FF4646',s:58},
-    heal :{c:'#4BE08A',s:54},
-    dot  :{c:'#A98FD8',s:38,o:0.75},
-    hot  :{c:'#4BE08A',s:38,o:0.70},
-    kill :{c:'#FF961F',s:96}
-  },
-  current:{
-    weak :{c:'#D8D8D8',s:50},
-    basic:{c:'#FFFFFF',s:54},
-    pet  :{c:'#DE79FF',s:50},
-    skill:{c:'#00EDFE',s:50},
-    crit :{c:'#FF961F',s:62},
-    taken:{c:'#FF4646',s:54},
-    heal :{c:'#3FEC47',s:54},
-    dot  :{c:'#00E4FE',s:50},
-    hot  :{c:'#3FEC47',s:50},
-    kill :{c:'#FF4646',s:72}
-  },
-  flat:{
-    weak :{c:'#FFFFFF',s:50}, basic:{c:'#FFFFFF',s:54}, pet:{c:'#FFFFFF',s:50},
-    skill:{c:'#FFFFFF',s:54}, crit :{c:'#FFFFFF',s:62}, taken:{c:'#FFFFFF',s:54},
-    heal :{c:'#FFFFFF',s:54}, dot  :{c:'#FFFFFF',s:50}, hot:{c:'#FFFFFF',s:50},
-    kill :{c:'#FFFFFF',s:72}
-  }
+/* ---------- palette: hue = source, saturation = crit ---------- */
+const SRC={
+  hero :{label:'Hero',  normal:'#FFFFFF', crit:'#FF961F'},
+  pet  :{label:'Pet',   normal:'#C36BE0', crit:'#E85BFF'},
+  skill:{label:'Skill', normal:'#3FB8C8', crit:'#00E5FF'}
 };
-const LABEL={weak:'Weak / resisted',basic:'Normal damage',pet:'Pet damage',skill:'Skill damage',
-  crit:'Critical',taken:'Damage taken',heal:'Heal',dot:'DoT (aggregated)',hot:'HoT',kill:'Kill blow'};
+const AFF={
+  weak  :{label:'Weak',   g:'\u25BC', sm:'\u25BE', rule:'#7C8391'},
+  normal:{label:'Normal', g:'',        sm:'',        rule:null},
+  strong:{label:'Strong', g:'\u25B2', sm:'\u25B4', rule:'#FFD98A'}
+};
+const affMult=a=>a==='weak'?S.affweak:a==='strong'?S.affstrong:1;
+const COND={
+  dot  :{label:'DoT',          c:'#FF4646', size:38, stream:true,  dir: 1, sign:'-', aff:true},
+  hot  :{label:'HoT',          c:'#4BE08A', size:38, stream:true,  dir:-1, sign:'+', aff:false},
+  taken:{label:'Damage taken', c:'#FF4646', size:58, stream:false, dir: 1, sign:'',  aff:true},
+  heal :{label:'Heal',         c:'#4BE08A', size:54, stream:false, dir:-1, sign:'+', aff:false}
+};
+const BASE=54;
 
 const S={
-  hits:5,targets:3,crit:25,resist:12,pet:1.5,skill:3.5,inc:1,
-  dotmode:'agg',dot:3,dotflush:1500,dotmin:2,chip:true,hot:true,dotpop:false,
-  coal:true,window:200,coalcrit:false,cap:14,evict:true,
-  place:'slots',slots:6,spread:62,lanes:false,
-  life:620,critlife:1.8,dotlife:900,pop:1.18,popms:80,hold:0.6,drift:64,dotdrift:30,
-  mag:6,sig:3,tab:true,suffix:true,
-  palette:'spec',scale:0.26,stroke:true,rot:true
+  hits:5,pet:1.5,skill:3.5,crit:25,targets:1,dot:4,hotrate:3,inc:1,
+  dotmode:'agg',dotflush:600,dotlife:1600,dotdrift:56,dotop:0.75,dotgap:44,dotpop:false,
+  coal:true,window:200,cap:16,evict:true,
+  place:'slots',slots:6,spread:62,lanes:false,affvary:false,
+  life:620,critlife:1.8,pop:1.18,critpop:1.35,popms:80,hold:0.6,drift:64,flashms:110,flashamt:0.45,
+  mag:6,sig:3,scale:0.26,vizscale:0.45,tab:true,suffix:true,glyphmode:'raised',glyphsize:0.72,glyphraise:0.40,dotmarker:'raised',bang:true,stroke:true,
+  affweak:0.78,affstrong:1.28,critmult:1.25
 };
+const EN={
+  hero :{weak:true,normal:true,strong:true,crit:true},
+  pet  :{weak:true,normal:true,strong:true,crit:true},
+  skill:{weak:true,normal:true,strong:true,crit:true}
+};
+const CE={dot:true,hot:true,taken:true,heal:true};
+const CAFF={dot:{weak:true,normal:true,strong:true},taken:{weak:true,normal:true,strong:true}};
 
+/* ---------- formatting ---------- */
 const SUF=['','K','M','B','T','AA','AB','AC','AD','AE','AF','AG','AH'];
 function fmt(n){
   n=Math.max(1,n);
-  if(!S.suffix) return String(Math.round(n));
-  if(n<1000) return String(Math.round(n));
+  if(!S.suffix||n<1000) return String(Math.round(n));
   const tier=Math.min(Math.floor(Math.log10(n)/3),SUF.length-1);
   const v=n/Math.pow(1000,tier);
   const dec=Math.max(0,S.sig-(Math.floor(Math.log10(v))+1));
   return v.toFixed(dec)+SUF[tier];
 }
 const baseDmg=()=>Math.pow(10,S.mag);
-const pal=k=>PALETTES[S.palette][k];
+const atkSize=(aff,crit)=>Math.round(BASE*affMult(aff)*(crit?S.critmult:1));
 
+// affinity marker: returns the inner HTML plus an optional underline colour
+function marker(aff,numHTML,mode){
+  const a=AFF[aff], m=mode||S.glyphmode;
+  if(m==='none') return {html:numHTML,rule:null};
+  if(m==='rule') return {html:numHTML,rule:a.rule};
+  if(m==='inline') return {html:(a.g||'')+numHTML,rule:null};
+  return {html:(a.sm?'<span style="font-size:'+S.glyphsize+'em;vertical-align:'+
+    S.glyphraise+'em;margin-right:.05em">'+a.sm+'</span>':'')+numHTML,rule:null};
+}
+
+/* ---------- units ---------- */
 let enemies=[],hero=null;
 function mkUnit(cls,name,xPct,yPct){
   const el=document.createElement('div');
   el.className='unit '+cls;
   el.style.left=xPct+'%'; el.style.top=yPct+'%';
-  el.innerHTML='<div class="body"></div>'+
-    '<div class="hpbar"><div class="hpfill"></div><div class="hpchip"></div></div>'+
+  el.innerHTML='<div class="hpbar"><div class="hpfill"></div></div><div class="body"></div>'+
     '<div class="uname">'+name+'</div>';
   stage.appendChild(el);
-  return {el,fill:el.querySelector('.hpfill'),chip:el.querySelector('.hpchip'),
-          slot:0,dotSlot:0,flash:0,
-          hp:1,hpMax:1,x:0,y:0,buf:0,bufCrit:false,bufAt:0,
-          dotBuf:0,dotBufAt:0,dotLeft:0,dotDps:0,hotLeft:0,hotHps:0,hotBuf:0,hotAt:0};
+  return {el,body:el.querySelector('.body'),fill:el.querySelector('.hpfill'),slot:0,flashAt:-1e9,x:0,y:0,
+          hp:1,hpMax:1,buf:{},dotBuf:0,dotAt:0,hotBuf:0,hotAt:0,aff:{}};
 }
 function buildUnits(){
   stage.querySelectorAll('.unit,.lane').forEach(n=>n.remove());
   enemies=[];
-  hero=mkUnit('hero','YOU',15,60);
-  hero.hpMax=baseDmg()*22; hero.hp=hero.hpMax;
+  hero=mkUnit('hero','YOU',15,58);
+  hero.hpMax=baseDmg()*30; hero.hp=hero.hpMax;
   const n=S.targets;
-  const xs={1:[64],2:[56,76],3:[52,66,80],4:[48,60,72,84],5:[46,56,66,76,86]}[n];
-  const ys=[46,60,52,66,56];
+  const xs={1:[64],2:[56,78],3:[52,67,82],4:[48,61,74,87],5:[46,56,66,77,88]}[n];
+  const ys=[44,60,50,66,54];
   for(let i=0;i<n;i++){
     const e=mkUnit('enemy','E'+(i+1),xs[i],ys[i%ys.length]);
-    e.hpMax=baseDmg()*110; e.hp=e.hpMax;
+    e.hpMax=baseDmg()*130; e.hp=e.hpMax;
     enemies.push(e);
   }
 }
@@ -354,15 +433,16 @@ function measure(){
   const r=stage.getBoundingClientRect();
   [hero].concat(enemies).forEach(u=>{
     if(!u) return;
-    const b=u.el.getBoundingClientRect();
+    const b=u.body.getBoundingClientRect();     // anchor on the body, so bar position never moves the numbers
     u.x=b.left-r.left+b.width/2;
-    u.y=b.top-r.top+40;
+    u.y=b.top-r.top+b.height*0.45;
   });
   drawLanes();
 }
-
 function slotAngle(i){ return -Math.PI*0.85+(Math.PI*0.7)*(i/(S.slots-1||1)); }
-const DOT_ANGLE=Math.PI*1.14;
+function laneX(u,kind){ return u.x + (kind==='dot'? -S.dotgap : S.dotgap); }
+function laneY(u){ return u.y + 46; }
+
 function drawLanes(){
   stage.querySelectorAll('.lane').forEach(n=>n.remove());
   if(!S.lanes) return;
@@ -373,68 +453,77 @@ function drawLanes(){
       const a=slotAngle(i);
       add(u.x+Math.cos(a)*S.spread,u.y+Math.sin(a)*S.spread*0.42,'slot');
     }
-    add(u.x+Math.cos(DOT_ANGLE)*S.spread*0.9,u.y+Math.sin(DOT_ANGLE)*S.spread*0.5+16,'dotlane');
+    add(laneX(u,'dot'),laneY(u)+S.dotdrift/2,'dotlane');
   }
-  if(hero) add(hero.x+Math.cos(DOT_ANGLE)*S.spread*0.9,hero.y+Math.sin(DOT_ANGLE)*S.spread*0.5+16,'hotlane');
+  if(hero){
+    add(laneX(hero,'dot'),laneY(hero)+S.dotdrift/2,'dotlane');
+    add(laneX(hero,'hot'),laneY(hero)-S.dotdrift/2,'hotlane');
+  }
 }
 
+/* ---------- floaters ---------- */
 const pool=[],active=[];
-const PRIO={dot:0,hot:0,weak:1,pet:2,basic:3,skill:4,taken:5,heal:5,crit:6,kill:7};
-
+const PRIO={dot:0,hot:0,pet:2,hero:3,skill:4,taken:5,heal:5};
 function release(f){ f.el.style.display='none'; pool.push(f.el) }
 
-function spawn(kind,amount,unit){
-  const prio=PRIO[kind];
+function spawnAtk(src,aff,crit,amount,unit){
+  const p=SRC[src];
+  const size=atkSize(aff,crit);
+  const mk=marker(aff,fmt(amount)+(crit&&S.bang?'!':''),S.glyphmode);
+  place({prio:PRIO[src],unit,color:crit?p.crit:p.normal,size,txt:mk.html,rule:mk.rule,
+    stream:false,dir:-1,crit,opacity:1,
+    life:S.life*(crit?S.critlife:1)});
+}
+function spawnCond(kind,amount,unit,aff){
+  const c=COND[kind];
+  const size=Math.round(c.size*(c.aff&&aff?affMult(aff):1));
+  const mode=c.stream?S.dotmarker:S.glyphmode;
+  const mk=(c.aff&&aff)?marker(aff,c.sign+fmt(amount),mode):{html:c.sign+fmt(amount),rule:null};
+  place({prio:PRIO[kind],unit,color:c.c,size,txt:mk.html,rule:mk.rule,
+    stream:c.stream,dir:c.dir,crit:false,
+    opacity:c.stream?S.dotop:1,
+    life:c.stream?S.dotlife:S.life,
+    kind});
+}
+
+function place(o){
   if(active.length>=S.cap){
     if(!S.evict){stats.dropped++;return}
-    let victim=-1,worst=prio;
+    let victim=-1,worst=o.prio;
     for(let i=0;i<active.length;i++) if(active[i].prio<worst){worst=active[i].prio;victim=i}
     if(victim<0){stats.dropped++;return}
     release(active[victim]); active.splice(victim,1); stats.dropped++;
   }
-  const p=pal(kind);
   const el=pool.pop()||document.createElement('div');
   if(!el.parentNode) stage.appendChild(el);
-
-  const isCrit=(kind==='crit'||kind==='kill');
-  let cls='f'+(S.tab?' tab':'');
-  if(isCrit&&S.stroke) cls+=' stroke';
-  if(kind==='crit') cls+=' crit';
-  el.className=cls;
-  el.style.color=p.c;
-  el.style.fontSize=Math.max(8,Math.round(p.s*S.scale))+'px';
-  el.textContent=(kind==='heal'||kind==='hot'?'+':'')+fmt(amount);
+  el.className='f'+(S.tab?' tab':'')+((o.crit&&S.stroke)?' stroke':'');
+  el.style.color=o.color;
+  el.style.fontSize=Math.max(8,Math.round(o.size*S.scale))+'px';
+  el.innerHTML=o.txt;
+  el.style.borderBottom=o.rule?(Math.max(2,Math.round(o.size*S.scale*0.13))+'px solid '+o.rule):'';
+  el.style.paddingBottom=o.rule?'2px':'';
   el.style.display='';
 
-  const ambient=(kind==='dot'||kind==='hot');
-  let ox=0,oy=0,vx=0;
-  if(ambient){
-    ox=Math.cos(DOT_ANGLE)*S.spread*0.9;
-    oy=Math.sin(DOT_ANGLE)*S.spread*0.5+16+((unit.dotSlot++%2)*11);
-    vx=-6;
+  let x,y,vx=0;
+  if(o.stream){
+    x=laneX(o.unit,o.kind); y=laneY(o.unit); vx=0;
   } else if(S.place==='jitter'){
-    ox=(Math.random()-0.5)*S.spread*2; oy=(Math.random()-0.5)*26; vx=(Math.random()-0.5)*30;
+    x=o.unit.x+(Math.random()-0.5)*S.spread*2; y=o.unit.y+(Math.random()-0.5)*26;
+    vx=(Math.random()-0.5)*30;
   } else if(S.place==='slots'){
-    const a=slotAngle(unit.slot++%S.slots);
-    ox=Math.cos(a)*S.spread; oy=Math.sin(a)*S.spread*0.42; vx=Math.cos(a)*22;
+    const a=slotAngle(o.unit.slot++%S.slots);
+    x=o.unit.x+Math.cos(a)*S.spread; y=o.unit.y+Math.sin(a)*S.spread*0.42; vx=Math.cos(a)*22;
   } else {
-    for(const f of active) if(f.unit===unit&&!f.ambient) f.push+=27;
+    x=o.unit.x; y=o.unit.y;
+    for(const f of active) if(f.unit===o.unit&&!f.stream) f.push+=27;
   }
 
-  const life = ambient ? S.dotlife
-             : isCrit ? S.life*S.critlife*(kind==='kill'?1.4:1)
-             : kind==='weak' ? S.life*0.8 : S.life;
-
-  active.push({
-    el,kind,prio,unit,ambient,push:0,
-    x:unit.x+ox, y:unit.y+oy, vx,
-    born:performance.now(), life,
-    dir:(kind==='taken')?1:-1,
-    drift: ambient?S.dotdrift:S.drift,
-    nopop: ambient && !S.dotpop,
-    peak: (p.o!==undefined)?p.o:1,
-    rot:(kind==='crit'&&S.rot)?(Math.random()<0.5?-7:7):0
-  });
+  active.push({el,prio:o.prio,unit:o.unit,stream:o.stream,push:0,x,y,vx,
+    born:performance.now(),life:o.life,dir:o.dir,
+    drift:o.stream?S.dotdrift:S.drift,
+    nopop:o.stream&&!S.dotpop,
+    popTo:o.crit?S.critpop:S.pop,
+    peak:o.opacity});
   stats.shown++;
   if(active.length>stats.peak) stats.peak=active.length;
 }
@@ -449,136 +538,149 @@ function updateFloaters(now){
     if(t>=1){release(f);active.splice(i,1);continue}
     let s=1;
     if(!f.nopop){
-      if(e<S.popms) s=easeBack(e/S.popms)*S.pop;
-      else if(e<S.popms*2) s=S.pop+(1-S.pop)*((e-S.popms)/S.popms);
+      if(e<S.popms) s=easeBack(e/S.popms)*f.popTo;
+      else if(e<S.popms*2) s=f.popTo+(1-f.popTo)*((e-S.popms)/S.popms);
     }
+    // stream travels linearly so successive numbers form an even column
+    const prog=f.stream?t:easeOut(t);
     const o=(t<S.hold?1:1-(t-S.hold)/(1-S.hold||1))*f.peak;
-    const dy=f.dir*f.drift*easeOut(t)-f.push;
+    const dy=f.dir*f.drift*prog-f.push;
     const dx=f.vx*easeOut(t);
-    f.el.style.transform='translate3d('+(f.x+dx)+'px,'+(f.y+dy)+'px,0) translate(-50%,-50%) scale('+s.toFixed(3)+')'
-      +(f.rot?' rotate('+f.rot+'deg)':'');
+    f.el.style.transform='translate3d('+(f.x+dx)+'px,'+(f.y+dy)+'px,0) translate(-50%,-50%) scale('+s.toFixed(3)+')';
     f.el.style.opacity=o.toFixed(3);
   }
 }
 
-function dealt(unit,amount,kind){
+/* ---------- damage routing ---------- */
+function hit(unit,src,aff,crit,amount){
   stats.gen++; stats.dmg+=amount;
-  if(kind==='dot') stats.dotDmg+=amount;
-  unit.hp-=amount; unit.flash=6;
-
-  if(kind==='dot'){
-    if(S.dotmode==='off'||S.dotmode==='bar'){ checkKill(unit); return }
-    if(S.dotmode==='agg'){
-      unit.dotBuf+=amount;
-      if(!unit.dotBufAt) unit.dotBufAt=performance.now();
-      checkKill(unit); return;
-    }
-    spawn('dot',amount,unit); checkKill(unit); return;
-  }
-  const coalescable=S.coal&&S.window>0&&(kind==='basic'||kind==='weak'||(kind==='crit'&&S.coalcrit));
-  if(coalescable){
-    unit.buf+=amount;
-    if(kind==='crit') unit.bufCrit=true;
-    if(!unit.bufAt) unit.bufAt=performance.now();
+  unit.hp-=amount; unit.flashAt=performance.now();
+  if(S.coal&&S.window>0&&!crit){
+    const k=src+'|'+aff;
+    const b=unit.buf[k]||(unit.buf[k]={amt:0,at:performance.now(),src,aff});
+    b.amt+=amount;
     checkKill(unit); return;
   }
-  spawn(kind,amount,unit); checkKill(unit);
+  spawnAtk(src,aff,crit,amount,unit);
+  checkKill(unit);
 }
-
 function flushBuffers(now){
   for(const u of enemies){
-    if(u.buf>0&&now-u.bufAt>=S.window){
-      spawn(u.bufCrit?'crit':'basic',u.buf,u);
-      u.buf=0;u.bufCrit=false;u.bufAt=0;
+    for(const k in u.buf){
+      const b=u.buf[k];
+      if(now-b.at>=S.window){ spawnAtk(b.src,b.aff,false,b.amt,u); delete u.buf[k] }
     }
-    if(u.dotBuf>0&&now-u.dotBufAt>=S.dotflush){
-      if(u.dotBuf>=u.hpMax*(S.dotmin/100)) spawn('dot',u.dotBuf,u);
-      u.dotBuf=0;u.dotBufAt=0;
-    }
+    if(u.dotBuf>0&&now-u.dotAt>=S.dotflush){ spawnCond('dot',u.dotBuf,u,condAff(u,'dot')); u.dotBuf=0;u.dotAt=0 }
   }
+  if(hero.hotBuf>0&&now-hero.hotAt>=S.dotflush){ spawnCond('hot',hero.hotBuf,hero); hero.hotBuf=0;hero.hotAt=0 }
+  if(hero.dotBuf>0&&now-hero.dotAt>=S.dotflush){ spawnCond('dot',hero.dotBuf,hero,condAff(hero,'dot')); hero.dotBuf=0;hero.dotAt=0 }
 }
-
 function checkKill(u){
-  if(u.hp<=0){
-    u.dotBuf=0;u.dotBufAt=0;u.buf=0;u.bufAt=0;u.bufCrit=false;
-    spawn('kill',u.hpMax*0.12,u);
-    u.hpMax*=1.15;u.hp=u.hpMax;u.dotLeft=0;
-  }
+  if(u.hp<=0){ u.buf={}; u.dotBuf=0; u.hpMax*=1.12; u.hp=u.hpMax }
+}
+function enabledAffs(src){
+  const out=[];
+  for(const a in AFF) if(EN[src][a]) out.push(a);
+  return out;
+}
+// affinity is a property of the matchup, so it is stable per source-vs-enemy
+function affFor(unit,src){
+  const affs=enabledAffs(src);
+  if(!affs.length) return null;
+  if(S.affvary) return affs[(Math.random()*affs.length)|0];
+  if(!unit.aff[src]||affs.indexOf(unit.aff[src])<0)
+    unit.aff[src]=affs[(Math.random()*affs.length)|0];
+  return unit.aff[src];
+}
+function rollCrit(src){ return EN[src].crit && Math.random()*100<S.crit }
+function condAff(unit,ch){
+  const set=CAFF[ch]; if(!set) return null;
+  const affs=[]; for(const a in AFF) if(set[a]) affs.push(a);
+  if(!affs.length) return null;
+  const key='cond_'+ch;
+  if(S.affvary) return affs[(Math.random()*affs.length)|0];
+  if(!unit.aff[key]||affs.indexOf(unit.aff[key])<0)
+    unit.aff[key]=affs[(Math.random()*affs.length)|0];
+  return unit.aff[key];
 }
 
-let aHit=0,aDot=0,aPet=0,aInc=0,aSkill=0,aApply=0;
+/* ---------- sim ---------- */
+let aHero=0,aPet=0,aSkill=0,aDot=0,aHot=0,aInc=0;
 function sim(dt){
   const base=baseDmg();
   const pick=()=>enemies[(Math.random()*enemies.length)|0];
+  const mult={weak:0.4,normal:1,strong:1.9};
 
-  aHit+=dt*S.hits*S.targets;
-  while(aHit>=1){
-    aHit--; const u=pick(); if(!u) continue;
-    const weak=Math.random()*100<S.resist;
-    const isCrit=!weak&&Math.random()*100<S.crit;
-    const amt=base*(0.85+Math.random()*0.3)*(isCrit?3.5:weak?0.35:1);
-    dealt(u,amt,isCrit?'crit':weak?'weak':'basic');
+  aHero+=dt*S.hits*S.targets;
+  while(aHero>=1){
+    aHero--; const u=pick(); if(!u) break;
+    const aff=affFor(u,'hero'); if(!aff) break;
+    const crit=rollCrit('hero');
+    hit(u,'hero',aff,crit,base*mult[aff]*(crit?3.2:1)*(0.9+Math.random()*0.2));
   }
-
   aPet+=dt*S.pet;
-  while(aPet>=1){ aPet--; const u=pick(); if(u) dealt(u,base*0.6*(0.8+Math.random()*0.4),'pet') }
-
-  aApply+=dt;
-  if(aApply>=4){ aApply=0; for(const u of enemies){ u.dotLeft=6; u.dotDps=base*0.3*S.dot } }
-  aDot+=dt*S.dot*S.targets;
-  while(aDot>=1){
-    aDot--; const u=pick();
-    if(u&&u.dotLeft>0) dealt(u,base*0.3*(0.85+Math.random()*0.3),'dot');
+  while(aPet>=1){
+    aPet--; const u=pick(); if(!u) break;
+    const aff=affFor(u,'pet'); if(!aff) break;
+    const crit=rollCrit('pet');
+    hit(u,'pet',aff,crit,base*0.6*mult[aff]*(crit?3.2:1)*(0.9+Math.random()*0.2));
   }
-  for(const u of enemies) if(u.dotLeft>0) u.dotLeft=Math.max(0,u.dotLeft-dt);
-
   aSkill+=dt;
   if(aSkill>=S.skill){
     aSkill=0; const u=pick();
-    if(u){
-      let d=0; for(let i=0;i<6;i++) d+=base*1.4*(0.9+Math.random()*0.2);
-      if(S.coal) dealt(u,d,'skill'); else for(let i=0;i<6;i++) dealt(u,d/6,'skill');
+    const aff=u?affFor(u,'skill'):null;
+    if(aff){
+      const crit=rollCrit('skill');
+      hit(u,'skill',aff,crit,base*7*mult[aff]*(crit?3.2:1));
     }
   }
 
-  aInc+=dt*S.inc;
-  while(aInc>=1){
-    aInc--; stats.gen++;
-    const amt=base*0.45*(0.7+Math.random()*0.6);
-    hero.hp=Math.max(hero.hpMax*0.12,hero.hp-amt);
-    spawn('taken',amt,hero);
-    if(S.hot&&hero.hotLeft<=0&&hero.hp<hero.hpMax*0.75){ hero.hotLeft=5; hero.hotHps=base*0.8 }
+  if(CE.dot){
+    aDot+=dt*S.dot*S.targets;
+    while(aDot>=1){
+      aDot--; const u=pick(); if(!u) break;
+      const amt=base*0.35*(0.85+Math.random()*0.3);
+      stats.gen++; stats.dmg+=amt; u.hp-=amt;
+      if(S.dotmode==='agg'){ u.dotBuf+=amt; if(!u.dotAt) u.dotAt=performance.now() }
+      else spawnCond('dot',amt,u,condAff(u,'dot'));
+      checkKill(u);
+    }
   }
-
-  if(S.hot&&hero.hotLeft>0){
-    hero.hotLeft=Math.max(0,hero.hotLeft-dt);
-    const amt=hero.hotHps*dt;
-    const before=hero.hp;
+  if(CE.hot){
+    aHot+=dt*S.hotrate;
+    while(aHot>=1){
+      aHot--; stats.gen++;
+      const amt=base*0.9*(0.85+Math.random()*0.3);
+      hero.hp=Math.min(hero.hpMax,hero.hp+amt);
+      if(S.dotmode==='agg'){ hero.hotBuf+=amt; if(!hero.hotAt) hero.hotAt=performance.now() }
+      else spawnCond('hot',amt,hero);
+    }
+  }
+  if(CE.taken){
+    aInc+=dt*S.inc;
+    while(aInc>=1){
+      aInc--; stats.gen++;
+      const amt=base*1.2*(0.7+Math.random()*0.6);
+      hero.hp=Math.max(hero.hpMax*0.1,hero.hp-amt); hero.flashAt=performance.now();
+      spawnCond('taken',amt,hero,condAff(hero,'taken'));
+    }
+  }
+  if(CE.heal&&hero.hp<hero.hpMax*0.45&&Math.random()<dt*0.6){
+    const amt=base*6;
     hero.hp=Math.min(hero.hpMax,hero.hp+amt);
-    hero.hotBuf+=(hero.hp-before);
-    if(!hero.hotAt) hero.hotAt=performance.now();
-    if(performance.now()-hero.hotAt>=S.dotflush){
-      if(S.dotmode!=='off'&&S.dotmode!=='bar'&&hero.hotBuf>0) spawn('hot',hero.hotBuf,hero);
-      hero.hotBuf=0;hero.hotAt=0;
-    }
+    stats.gen++; spawnCond('heal',amt,hero);
   }
 }
 
-function paintUnits(){
-  for(const u of enemies){
-    const pct=Math.max(0,u.hp/u.hpMax);
-    const pending=S.chip?Math.min(pct,(u.dotDps*u.dotLeft)/u.hpMax):0;
-    u.fill.style.width=((pct-pending)*100)+'%';
-    u.chip.style.width=(pending*100)+'%';
-    if(u.flash>0){u.flash--;u.el.classList.add('hit')} else u.el.classList.remove('hit');
-  }
-  const hp=hero.hp/hero.hpMax;
-  const pend=(S.chip&&S.hot)?Math.min(1-hp,(hero.hotHps*hero.hotLeft)/hero.hpMax):0;
-  hero.fill.style.width=(hp*100)+'%';
-  hero.chip.style.width=(pend*100)+'%';
+function paintFlash(u,now){
+  const e=now-u.flashAt;
+  if(S.flashms<=0||S.flashamt<=0||e>=S.flashms){ u.body.style.filter=''; return }
+  const k=1-e/S.flashms;                       // linear falloff, time-based not frame-based
+  u.body.style.filter='brightness('+(1+S.flashamt*k).toFixed(3)+')';
 }
 
-const stats={gen:0,shown:0,dropped:0,dmg:0,dotDmg:0,peak:0};
+/* ---------- stats ---------- */
+const stats={gen:0,shown:0,dropped:0,dmg:0,peak:0};
 let winAt=performance.now();
 function tickStats(now){
   if(now-winAt<500) return;
@@ -589,64 +691,153 @@ function tickStats(now){
   document.getElementById('mShown').textContent=shown.toFixed(0);
   document.getElementById('mPeak').textContent=stats.peak;
   document.getElementById('dpsVal').textContent=fmt(stats.dmg/secs);
-  document.getElementById('dotShare').textContent=
-    Math.round(100*stats.dotDmg/Math.max(1,stats.dmg))+'%';
   document.getElementById('barShown').style.width=(shown/total*100)+'%';
   document.getElementById('barMerged').style.width=(merged/total*100)+'%';
   document.getElementById('barDropped').style.width=(dropped/total*100)+'%';
+  const per=shown/Math.max(1,S.targets);
   const box=document.getElementById('mLoadBox'),el=document.getElementById('mLoad');
-  const perRegion=shown/Math.max(1,S.targets);
-  box.className='metric '+(perRegion<=5?'ok':perRegion<=9?'warn':'bad');
-  el.textContent=perRegion<=5?'Clear':perRegion<=9?'Busy':'Mush';
-  stats.gen=stats.shown=stats.dropped=stats.dmg=stats.dotDmg=0;
+  box.className='metric '+(per<=5?'ok':per<=9?'warn':'bad');
+  el.textContent=per<=5?'Clear':per<=9?'Busy':'Mush';
+  stats.gen=stats.shown=stats.dropped=stats.dmg=0;
   stats.peak=active.length; winAt=now;
 }
 
+/* ---------- loop ---------- */
 let last=performance.now();
 function frame(now){
   const dt=Math.min(0.1,(now-last)/1000); last=now;
-  sim(dt);
-  flushBuffers(now);
-  updateFloaters(now);
-  paintUnits();
+  sim(dt); flushBuffers(now); updateFloaters(now);
+  for(const u of enemies){
+    u.fill.style.width=Math.max(0,(u.hp/u.hpMax)*100)+'%';
+    paintFlash(u,now);
+  }
+  hero.fill.style.width=Math.max(0,(hero.hp/hero.hpMax)*100)+'%';
+  paintFlash(hero,now);
   tickStats(now);
   requestAnimationFrame(frame);
 }
 
+/* ---------- channel tables ---------- */
+function buildTables(){
+  const atk=document.getElementById('tblAtk');
+  let h='<tr><th class="l">Source</th><th>Weak</th><th>Normal</th><th>Strong</th><th>Crit</th></tr>';
+  for(const s in SRC){
+    h+='<tr><td class="l"><i style="background:'+SRC[s].normal+'"></i>'+SRC[s].label+
+       '<span class="px">'+SRC[s].normal+' / '+SRC[s].crit+'</span></td>';
+    ['weak','normal','strong'].forEach(a=>{
+      h+='<td><input type="checkbox" id="en_'+s+'_'+a+'"'+(EN[s][a]?' checked':'')+
+         '><span class="px">'+atkSize(a,false)+' / '+atkSize(a,true)+'</span></td>';
+    });
+    h+='<td><input type="checkbox" id="en_'+s+'_crit"'+(EN[s].crit?' checked':'')+'></td></tr>';
+  }
+  atk.innerHTML=h;
+
+  const cond=document.getElementById('tblCond');
+  let c='<tr><th class="l">Channel</th><th>On</th><th>Weak</th><th>Norm</th><th>Strong</th></tr>';
+  for(const k in COND){
+    const C=COND[k];
+    c+='<tr><td class="l"><i style="background:'+C.c+'"></i>'+C.label+
+       '<span class="px">'+C.c+' / '+C.size+'</span></td>'+
+       '<td><input type="checkbox" id="cd_'+k+'"'+(CE[k]?' checked':'')+'></td>';
+    ['weak','normal','strong'].forEach(a=>{
+      c+= C.aff
+        ? '<td><input type="checkbox" id="ca_'+k+'_'+a+'"'+(CAFF[k][a]?' checked':'')+
+          '><span class="px">'+Math.round(C.size*affMult(a))+'</span></td>'
+        : '<td style="color:var(--ink-faint)">&mdash;</td>';
+    });
+    c+='</tr>';
+  }
+  cond.innerHTML=c;
+
+  for(const s in SRC){
+    ['weak','normal','strong','crit'].forEach(a=>{
+      document.getElementById('en_'+s+'_'+a).addEventListener('change',e=>{EN[s][a]=e.target.checked});
+    });
+  }
+  for(const k in COND){
+    document.getElementById('cd_'+k).addEventListener('change',e=>{CE[k]=e.target.checked});
+    if(COND[k].aff) ['weak','normal','strong'].forEach(a=>{
+      document.getElementById('ca_'+k+'_'+a).addEventListener('change',e=>{CAFF[k][a]=e.target.checked});
+    });
+  }
+}
+
+function buildReference(){
+  const g=document.getElementById('vizBody');
+  const SAMPLE=9.43e6;
+  const px=v=>Math.max(8,Math.round(v*S.vizscale));
+  let h='';
+  for(const src in SRC){
+    h+='<h3><i style="background:'+SRC[src].normal+'"></i>'+SRC[src].label+
+       '<em>'+SRC[src].normal+' &nbsp;/&nbsp; '+SRC[src].crit+'</em></h3>'+
+       '<table class="vz"><tr><th></th><th>Weak</th><th>Normal</th><th>Strong</th></tr>';
+    [[false,'Hit'],[true,'Crit']].forEach(([crit,lbl])=>{
+      h+='<tr><td class="vl">'+lbl+'</td>';
+      ['weak','normal','strong'].forEach(aff=>{
+        const size=atkSize(aff,crit);
+        const mk=marker(aff,fmt(SAMPLE)+(crit&&S.bang?'!':''),S.glyphmode);
+        const rl=mk.rule?';border-bottom:'+Math.max(2,Math.round(px(size)*0.13))+'px solid '+mk.rule+';padding-bottom:2px':'';
+        h+='<td><span class="smp'+(crit&&S.stroke?' st':'')+(S.tab?' tab':'')+
+           '" style="color:'+(crit?SRC[src].crit:SRC[src].normal)+';font-size:'+px(size)+'px'+rl+'">'+
+           mk.html+'</span><span class="px">'+size+'</span></td>';
+      });
+      h+='</tr>';
+    });
+    h+='</table>';
+  }
+  h+='<h3>Conditions<em>no crit tier</em></h3>'+
+     '<table class="vz"><tr><th></th><th>Weak</th><th>Normal</th><th>Strong</th></tr>';
+  for(const k in COND){
+    const c=COND[k];
+    h+='<tr><td class="vl">'+c.label.replace('Damage ','')+'</td>';
+    ['weak','normal','strong'].forEach(a=>{
+      if(!c.aff&&a!=='normal'){ h+='<td class="na">&mdash;</td>'; return }
+      const size=Math.round(c.size*(c.aff?affMult(a):1));
+      const mode=c.stream?S.dotmarker:S.glyphmode;
+      const mk=c.aff?marker(a,c.sign+fmt(SAMPLE),mode):{html:c.sign+fmt(SAMPLE),rule:null};
+      const rl=mk.rule?';border-bottom:'+Math.max(2,Math.round(px(size)*0.13))+'px solid '+mk.rule+';padding-bottom:2px':'';
+      h+='<td><span class="smp'+(S.tab?' tab':'')+'" style="color:'+c.c+';opacity:'+
+         (c.stream?S.dotop:1)+';font-size:'+px(size)+'px'+rl+'">'+mk.html+
+         '</span><span class="px">'+size+'</span></td>';
+    });
+    h+='</tr>';
+  }
+  h+='</table>'+
+     '<div class="vzfoot"><p><code>size = 54 &times; affinity &times; crit</code> &mdash; four authored numbers produce all eighteen attack states.</p>'+
+     '<p>Crit is the <b>saturated</b> version of the source\'s own hue, not a lighter one. Lighter means less chroma, which reads as weaker.</p>'+
+     '<p>Affinity is outcome only. Fire-vs-water and fire-vs-earth are both Weak and render identically.</p></div>';
+  g.innerHTML=h;
+}
+
+/* ---------- controls ---------- */
 const bind=[
-  ['c_hits','hits','v_hits',v=>v+'/s'],['c_targets','targets','v_targets',v=>v],
-  ['c_crit','crit','v_crit',v=>v+'%'],['c_resist','resist','v_resist',v=>v+'%'],
-  ['c_pet','pet','v_pet',v=>v+'/s'],['c_skill','skill','v_skill',v=>v+'s'],
-  ['c_inc','inc','v_inc',v=>v+'/s'],
-  ['c_dot','dot','v_dot',v=>v+'/s'],['c_dotflush','dotflush','v_dotflush',v=>v+'ms'],
-  ['c_dotmin','dotmin','v_dotmin',v=>v+'%'],
+  ['c_hits','hits','v_hits',v=>v+'/s'],['c_pet','pet','v_pet',v=>v+'/s'],
+  ['c_skill','skill','v_skill',v=>v+'s'],['c_crit','crit','v_crit',v=>v+'%'],
+  ['c_targets','targets','v_targets',v=>v],['c_dot','dot','v_dot',v=>v+'/s'],
+  ['c_hotrate','hotrate','v_hotrate',v=>v+'/s'],['c_inc','inc','v_inc',v=>v+'/s'],
+  ['c_dotflush','dotflush','v_dotflush',v=>v+'ms'],['c_dotlife','dotlife','v_dotlife',v=>v+'ms'],
+  ['c_dotdrift','dotdrift','v_dotdrift',v=>v+'px'],['c_dotop','dotop','v_dotop',v=>v.toFixed(2)],
+  ['c_dotgap','dotgap','v_dotgap',v=>v+'px'],
   ['c_window','window','v_window',v=>v+'ms'],['c_cap','cap','v_cap',v=>v],
   ['c_slots','slots','v_slots',v=>v],['c_spread','spread','v_spread',v=>v+'px'],
   ['c_life','life','v_life',v=>v+'ms'],['c_critlife','critlife','v_critlife',v=>v+'x'],
-  ['c_dotlife','dotlife','v_dotlife',v=>v+'ms'],
-  ['c_pop','pop','v_pop',v=>v+'x'],['c_popms','popms','v_popms',v=>v+'ms'],
-  ['c_hold','hold','v_hold',v=>Math.round(v*100)+'%'],
-  ['c_drift','drift','v_drift',v=>v+'px'],['c_dotdrift','dotdrift','v_dotdrift',v=>v+'px'],
+  ['c_pop','pop','v_pop',v=>v+'x'],['c_critpop','critpop','v_critpop',v=>v+'x'],
+  ['c_popms','popms','v_popms',v=>v+'ms'],['c_hold','hold','v_hold',v=>Math.round(v*100)+'%'],
+  ['c_drift','drift','v_drift',v=>v+'px'],
+  ['c_flashms','flashms','v_flashms',v=>v+'ms'],['c_flashamt','flashamt','v_flashamt',v=>v.toFixed(2)],
   ['c_mag','mag','v_mag',v=>'1e'+v],['c_sig','sig','v_sig',v=>v],
-  ['c_scale','scale','v_scale',v=>v.toFixed(2)+'x']
+  ['c_scale','scale','v_scale',v=>v.toFixed(2)+'x'],
+  ['c_vizscale','vizscale','v_vizscale',v=>v.toFixed(2)+'x'],
+  ['c_affweak','affweak','v_affweak',v=>v.toFixed(2)+'x'],
+  ['c_affstrong','affstrong','v_affstrong',v=>v.toFixed(2)+'x'],
+  ['c_critmult','critmult','v_critmult',v=>v.toFixed(2)+'x'],
+  ['c_glyphsize','glyphsize','v_glyphsize',v=>v.toFixed(2)+'em'],
+  ['c_glyphraise','glyphraise','v_glyphraise',v=>v.toFixed(2)+'em']
 ];
-const checks=[['c_chip','chip'],['c_hot','hot'],['c_dotpop','dotpop'],
-  ['c_coal','coal'],['c_coalcrit','coalcrit'],['c_evict','evict'],['c_lanes','lanes'],
-  ['c_tab','tab'],['c_suffix','suffix'],['c_stroke','stroke'],['c_rot','rot']];
-const sels=[['c_dotmode','dotmode'],['c_place','place'],['c_palette','palette']];
+const checks=[['c_dotpop','dotpop'],['c_coal','coal'],['c_evict','evict'],['c_lanes','lanes'],['c_affvary','affvary'],
+  ['c_tab','tab'],['c_suffix','suffix'],['c_bang','bang'],['c_stroke','stroke']];
+const sels=[['c_dotmode','dotmode'],['c_place','place'],['c_glyphmode','glyphmode'],['c_dotmarker','dotmarker']];
 
-function swatches(){
-  const box=document.getElementById('swatches');
-  box.innerHTML='';
-  Object.keys(LABEL).forEach(k=>{
-    const p=pal(k);
-    const d=document.createElement('div');
-    d.className='sw';
-    d.innerHTML='<i style="background:'+p.c+';opacity:'+(p.o||1)+'"></i>'+LABEL[k]+
-      '<em>'+p.c+' / '+p.s+'</em>';
-    box.appendChild(d);
-  });
-}
 function syncUI(){
   bind.forEach(([id,k,vid,f])=>{
     document.getElementById(id).value=S[k];
@@ -654,25 +845,34 @@ function syncUI(){
   });
   checks.forEach(([id,k])=>document.getElementById(id).checked=S[k]);
   sels.forEach(([id,k])=>document.getElementById(id).value=S[k]);
-  swatches();
 }
-
 bind.forEach(([id,k,vid,f])=>{
   document.getElementById(id).addEventListener('input',e=>{
     S[k]=parseFloat(e.target.value);
     document.getElementById(vid).textContent=f(S[k]);
     if(k==='targets'||k==='mag'){buildUnits();measure()}
-    if(k==='slots'||k==='spread') drawLanes();
+    if(k==='slots'||k==='spread'||k==='dotgap'||k==='dotdrift') drawLanes();
+    if(k==='scale'||k==='sig'||k==='dotop'||k==='vizscale') buildReference();
+    if(k==='affweak'||k==='affstrong'||k==='critmult'){buildTables();buildReference()}
+    if(k==='glyphsize'||k==='glyphraise') buildReference();
   });
 });
 checks.forEach(([id,k])=>document.getElementById(id).addEventListener('change',e=>{
   S[k]=e.target.checked; if(k==='lanes') drawLanes();
+  if(k==='bang'||k==='tab'||k==='suffix'||k==='stroke') buildReference();
 }));
 sels.forEach(([id,k])=>document.getElementById(id).addEventListener('change',e=>{
-  S[k]=e.target.value; if(k==='palette') swatches(); if(k==='place') drawLanes();
+  S[k]=e.target.value; if(k==='place') drawLanes(); if(k==='glyphmode'||k==='dotmarker') buildReference();
 }));
+
+const vizEl=document.getElementById('viz');
+function vizShow(on){ vizEl.hidden=!on; if(on) buildReference(); }
+document.getElementById('vizOpen').addEventListener('click',()=>vizShow(true));
+document.getElementById('vizClose').addEventListener('click',()=>vizShow(false));
+window.addEventListener('keydown',e=>{ if(e.key==='Escape') vizShow(false) });
+
 window.addEventListener('resize',measure);
-buildUnits(); measure(); syncUI();
+buildTables(); buildReference(); buildUnits(); measure(); syncUI();
 requestAnimationFrame(frame);
 })();
 </script>
